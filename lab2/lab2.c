@@ -1,7 +1,6 @@
 #include <stdio.h>
 
-// ---------------- 函数原型 + 注释（全部放在前面） ----------------
-/*
+
 Accepts: no arguments
 Purpose: prompts user to enter a length measured in whole inches
 Returns: the integer value entered by user
@@ -37,7 +36,6 @@ Returns: nothing (void function)
 void printResults(int lengthInInches, int lengthInFeet, int lengthInYards, double lengthInMeters);
 
 
-// ---------------- 函数定义（原型全部写完，才写定义） ----------------
 int readLengthInInches()
 {
     int length;
@@ -63,7 +61,6 @@ double inchesToMeters(int lengthInInches)
 
 void printResults(int lengthInInches, int lengthInFeet, int lengthInYards, double lengthInMeters)
 {
-    // ⚠️ Important: recalculate yards/feet/inches from raw total inches
     int yards = lengthInInches / 36;
     int remaining = lengthInInches % 36;
     int feet = remaining / 12;
