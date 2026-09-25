@@ -72,32 +72,9 @@ void printResults(int lengthInInches, int lengthInFeet, int lengthInYards, doubl
     printf("Total length: %d\n", lengthInInches);
     printf("Length rounded to number of feet: %d\n", lengthInFeet);
     printf("Length rounded to number of yards: %d\n", lengthInYards);
-    printf("Total length (imperial): %dy %d' %d\"\n", yards, feet, inches);
-    printf("Total length (metric): %.2f m\n", lengthInMeters);
+    printf("Total length(imperial): %dyd %d' %d\"\n", yards, feet, inches);
+    printf("Total length(metric): %.2f m\n", lengthInMeters);
 }
 
 
-// ---------------- main() 主程序 ----------------
-int main(void)
-{
-    int inchesInput;
-    int feetResult;
-    int yardsResult;
-    double meterResult;
 
-    // print title
-    printf("Imperial Length Measurement Converter\n");
-
-    // call function 1 get input
-    inchesInput = readLengthInInches();
-
-    // calculate conversions
-    feetResult = numFeet(inchesInput);
-    yardsResult = numYards(feetResult);
-    meterResult = inchesToMeters(inchesInput);
-
-    // print all outputs
-    printResults(inchesInput, feetResult, yardsResult, meterResult);
-
-    return 0;
-}
