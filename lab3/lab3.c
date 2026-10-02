@@ -111,25 +111,4 @@ double ticketPrice(int age, int hasCoupon, int dayOfWeek)
 }
 
 // ========= main  =========
-int main(void)
-{
-    int day, age, coupon;
-    double result;
 
-    day = readDayOfWeek();
-
-    if (day == 2)
-    {
-        // monday no name and coupon
-        result = ticketPrice(0,0,day);
-    }
-    else
-    {
-        age = readAge();
-        coupon = readHasCoupon();
-        result = ticketPrice(age, coupon, day);
-    }
-
-    printf("Your ticket will cost: $%.2f\n", result);
-    return 0;
-}
