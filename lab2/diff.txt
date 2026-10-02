@@ -1,0 +1,14 @@
+In line number 41 of your output:
+The output should be:
+Total length(metric): 23.95 m
+            ^
+But your output is: 
+Total length (metric): 23.95 m
+            ^
+
+Unmatched character details:
+The character in column 13 is supposed to be:
+  [(] ASCII code(40)
+but you printed
+  [Space] ASCII code(32)
+
