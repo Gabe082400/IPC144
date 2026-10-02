@@ -1,64 +1,15 @@
 #include <stdio.h>
 
-// Check if a character is a lowercase letter
-int isLower(char letter);
-
-// Convert lowercase character to uppercase
+// ========== Function Prototypes (at top of file, ends with ;) ==========
 char toUpper(char letter);
-
-// Get customer age input
 int readAge(void);
-
-// Read day selection (1 to 7)
 int readDayOfWeek(void);
-
-// Check whether user has coupon
 int readHasCoupon(void);
-
-// Calculate final ticket cost
 double ticketPrice(int age, int hasCoupon, int dayOfWeek);
 
-
-int main(void)
-{
-    int dayOfWeek;
-    int age = 0;
-    int hasCoupon = 0;
-    double ticketCost;
-
-    // first get the day of week
-    dayOfWeek = readDayOfWeek();
-
-    // Monday does not require age or coupon input
-    if (dayOfWeek != 2)
-    {
-        age = readAge();
-        hasCoupon = readHasCoupon();
-    }
-
-    ticketCost = ticketPrice(age, hasCoupon, dayOfWeek);
-    printf("Your ticket will cost: $%.2f\n", ticketCost);
-
-    return 0;
-}
-
-
-int isLower(char letter)
-{
-    // check if char falls between a ~ z
-    if (letter >= 'a' && letter <= 'z')
-    {
-        return 1;
-    }
-    else
-    {
-        return 0;
-    }
-}
-
+// ========== Function Definitions: followed by {, NO semicolon at the end ==========
 char toUpper(char letter)
 {
-    // convert lowercase by subtracting ascii difference
     if (letter >= 'a' && letter <= 'z')
     {
         return letter - ('a' - 'A');
@@ -95,14 +46,11 @@ int readDayOfWeek(void)
 
 int readHasCoupon(void)
 {
-    char inputChar;
+    char input;
     printf("Do you have a coupon? (Y or N): ");
-    scanf(" %c", &inputChar);
-
-    // convert input to uppercase so y and Y both work
-    inputChar = toUpper(inputChar);
-
-    if (inputChar == 'Y')
+    scanf(" %c", &input);
+    input = toUpper(input);
+    if (input == 'Y')
     {
         return 1;
     }
@@ -114,65 +62,33 @@ int readHasCoupon(void)
 
 double ticketPrice(int age, int hasCoupon, int dayOfWeek)
 {
-    double basePrice;
+    double price;
 
-    // Monday special flat price
+    // Monday fixed price = 8.00
     if (dayOfWeek == 2)
     {
-        basePrice = 5.00;
-    }
-    else if (age <= 12)
-    {
-        // child price: cheaper for Tue/Wed/Thu
-        if (dayOfWeek >=3 && dayOfWeek <=5)
-        {
-            basePrice = 7.00;
-        }
-        else
-        {
-            basePrice = 8.00;
-        }
-    }
-    else if (age >= 65)
-    {
-        // senior price
-        if (dayOfWeek >=3 && dayOfWeek <=5)
-        {
-            basePrice = 9.00;
-        }
-        else
-        {
-            basePrice = 10.00;
-        }
+        price = 8.00;
     }
     else
     {
-        // regular adult price
-        if (dayOfWeek >=3 && dayOfWeek <=5)
+        // ===== Base price rules =====
+        if (age < 13)
         {
-            basePrice = 12.00;
+            price = 9.00;   // child price
         }
         else
         {
-            basePrice = 15.00;
+            price = 15.00;   // adult price
         }
-    }
 
-    // Monday price has NO discount
-    if (dayOfWeek == 2)
-    {
-        return basePrice;
-    }
-    else
-    {
-        // apply 20% discount if coupon exists
+        // Coupon discount: subtract $4.00
         if (hasCoupon == 1)
         {
-            return basePrice * 0.80;
-        }
-        else
-        {
-            return basePrice;
+            price = price - 4.00;
         }
     }
+
+    return price;
 }
+
+
