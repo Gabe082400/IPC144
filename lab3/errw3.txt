@@ -1,3 +1,0 @@
-/usr/bin/ld: lab3tester.o: in function `main':
-lab3tester.c:(.text+0x0): multiple definition of `main'; /tmp/ccBamY93.o:lab3.c:(.text+0x0): first defined here
-collect2: error: ld returned 1 exit status
