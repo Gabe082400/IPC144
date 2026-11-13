@@ -1,0 +1,55 @@
+Script started on 2026-11-06 11:02:03-05:00 [TERM="xterm-256color" TTY="/dev/pts/4" COLUMNS="117" LINES="62"]
+Lab-5 Submission Tester
+=======================
+
+(1 of 7) Testing countAlpha()...
+	countAlpha() has passed testing
+(2 of 7) Testing numChars()...
+	numChars() has passed testing
+(3 of 7) Testing encode()...
+	encode() has passed testing
+(4 of 7) Testing decode()...
+	decode() has passed testing
+(5 of 7) Testing reverse()...
+	reverse() has passed testing
+(6 of 7) Testing scramble()...
+	Call to scramble()
+	    arg.string   :'Pizza Order: $34.92 @1750 Finch Ave. East, M2J 2X5'
+	    arg.key start: 25
+	    returned     :'3B4 O9Q ,ttiM .kdE jhumF 1357@ 03.68$ :yidsW ifhmV'
+	    should be    :'1E9 N9S ,uaiE .iyI mdopH 4113@ 20.56$ :rmewQ hhzoV'
+	Call to scramble()
+	    arg.string   :'***!!!! SALE !!!*** Candies: $0.99 :)'
+	    arg.key start: 11
+	    returned     :'): 46.4$ :sfqltiG ***!!! GQHA !!!!***'
+	    should be    :'): 19.2$ :tfilofE ***!!! EMGT !!!!***'
+	Call to scramble()
+	    arg.string   :'999||000>aaa-ZZZ_ZZZ-aaa<000||999'
+	    arg.key start: 12
+	    returned     :'463||018<igi-DBE_GDZ-bii>684||145'
+	    should be    :'190||301<aib-BGG_ZFF-cab>177||975'
+	scramble() did not pass testing
+(7 of 7) Testing unscramble()...
+	Call to unscramble()
+	    arg.string   :'1E9 N9S ,uaiE .iyI mdopH 4113@ 20.56$ :rmewQ hhzoV'
+	    arg.key start: 25
+	    returned     :'Pkrbz Iveik: $13.64 @7333 Hlhyk Eqc. Wazu, O2I 7A3'
+	    should be    :'Pizza Order: $34.92 @1750 Finch Ave. East, M2J 2X5'
+	Call to unscramble()
+	    arg.string   :'): 19.2$ :tfilofE ***!!! EMGT !!!!***'
+	    arg.key start: 11
+	    returned     :'***!!!! LZHC !!!*** Axidaet: $8.26 :)'
+	    should be    :'***!!!! SALE !!!*** Candies: $0.99 :)'
+	Call to unscramble()
+	    arg.string   :'190||301<aib-BGG_ZFF-cab>177||975'
+	    arg.key start: 12
+	    returned     :'927||395>tsb-FBS_BEX-tcs<393||626'
+	    should be    :'999||000>aaa-ZZZ_ZZZ-aaa<000||999'
+	unscramble() did not pass testing
+=========================================================
+Tester Results              : 5 of 7 functions passed
+Percentage passed           : 71.43
+Should you submit your work?: Half marks possible - It's up to you...
+
+
+Script done on 2026-11-06 11:02:03-05:00 [COMMAND_EXIT_CODE="1"]
