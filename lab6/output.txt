@@ -1,0 +1,83 @@
+Script started on 2026-11-13 10:53:47-05:00 [TERM="xterm-256color" TTY="/dev/pts/12" COLUMNS="117" LINES="62"]
+Testing Function: makeChange(...)
+    1: (24, &quarters,...):PASS!
+    2: (21, &quarters,...):PASS!
+    3: ( 0, &quarters,...):PASS!
+    4: ( 3, &quarters,...):PASS!
+    5: (17, &quarters,...):PASS!
+    6: (73, &quarters,...):PASS!
+    7: (56, &quarters,...):PASS!
+    8: (39, &quarters,...):PASS!
+    9: (72, &quarters,...):PASS!
+
+Testing Function: getBills(...)
+    1: ( 100, &hundreds,...):PASS!
+    2: (  50, &hundreds,...):PASS!
+    3: (  20, &hundreds,...):PASS!
+    4: (  10, &hundreds,...):PASS!
+    5: (   5, &hundreds,...):PASS!
+    6: (   2, &hundreds,...):PASS!
+    7: (   1, &hundreds,...):PASS!
+    8: ( 999, &hundreds,...):PASS!
+    9: (1234, &hundreds,...):PASS!
+   10: ( 188, &hundreds,...):PASS!
+   11: (1000, &hundreds,...):PASS!
+   12: ( 500, &hundreds,...):PASS!
+   13: (  25, &hundreds,...):PASS!
+   14: (   3, &hundreds,...):PASS!
+   15: (  76, &hundreds,...):PASS!
+
+Testing Function: fromCAD(...)
+    CAD @ 1.00% Canadian Dollars:
+       1:    25.40->: FAIL!      inf (EXPECTED:   25.40)
+       2:  1234.56->: FAIL!      inf (EXPECTED: 1234.56)
+       3:     0.83->: FAIL!      inf (EXPECTED:    0.83)
+       4:     0.03->: FAIL!      inf (EXPECTED:    0.03)
+       5:   987.65->: FAIL!      inf (EXPECTED:  987.65)
+    USD @ 0.74% United States Dollars:
+       1:    25.40->: FAIL!      inf (EXPECTED:   18.80)
+       2:  1234.56->: FAIL!      inf (EXPECTED:  913.57)
+       3:     0.83->: FAIL!      inf (EXPECTED:    0.61)
+       4:     0.03->: FAIL!      inf (EXPECTED:    0.02)
+       5:   987.65->: FAIL!      inf (EXPECTED:  730.86)
+    MXN @ 12.93% Mexican Peso:
+       1:    25.40->: FAIL!      inf (EXPECTED:  328.42)
+       2:  1234.56->: FAIL!      inf (EXPECTED:15962.86)
+       3:     0.83->: FAIL!      inf (EXPECTED:   10.73)
+       4:     0.03->: FAIL!      inf (EXPECTED:    0.39)
+       5:   987.65->: FAIL!      inf (EXPECTED:12770.31)
+
+Testing Function: toCAD(...)
+    CAD @ 1.00% Canadian Dollars:
+       1:    25.40->: FAIL!     0.00 (EXPECTED:   25.40)
+       2:  1234.56->: FAIL!     0.00 (EXPECTED: 1234.56)
+       3:     0.83->: FAIL!     0.00 (EXPECTED:    0.83)
+       4:     0.03->: FAIL!     0.00 (EXPECTED:    0.03)
+       5:   987.65->: FAIL!     0.00 (EXPECTED:  987.65)
+    USD @ 0.74% United States Dollars:
+       1:    25.40->: FAIL!     0.00 (EXPECTED:   34.32)
+       2:  1234.56->: FAIL!     0.00 (EXPECTED: 1668.32)
+       3:     0.83->: FAIL!     0.00 (EXPECTED:    1.12)
+       4:     0.03->: FAIL!     0.00 (EXPECTED:    0.04)
+       5:   987.65->: FAIL!     0.00 (EXPECTED: 1334.66)
+    MXN @ 12.93% Mexican Peso:
+       1:    25.40->: FAIL!     0.00 (EXPECTED:    1.96)
+       2:  1234.56->: FAIL!     0.00 (EXPECTED:   95.48)
+       3:     0.83->: FAIL!     0.00 (EXPECTED:    0.06)
+       4:     0.03->: PASS!
+       5:   987.65->: FAIL!     0.00 (EXPECTED:   76.38)
+
+Testing Function: getDollarsAndCents(...)
+    1: (123.45, &dollars, &cents):PASS!
+    2: (973.21, &dollars, &cents):PASS!
+    3: ( 77.65, &dollars, &cents):PASS!
+    4: ( 22.37, &dollars, &cents):PASS!
+    5: ( 73.31, &dollars, &cents):PASS!
+
+=========================================================
+Tester Results              : 3 of 5 functions passed
+Percentage passed           : 60.00
+Should you submit your work?: Half marks possible - It's up to you...
+
+
+Script done on 2026-11-13 10:53:47-05:00 [COMMAND_EXIT_CODE="0"]

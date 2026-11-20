@@ -53,12 +53,12 @@ void getBills(int money, int* hundreds, int* fifties, int* twenties, int* tens,
 
 double fromCAD(const struct Currency* currency, double money)
 {
-    return money * currency->exchangeRate;
+    return money / currency->rate;
 }
 
 double toCAD(const struct Currency* currency, double money)
 {
-    return money / currency->exchangeRate;
+    return money * currency->rate;
 }
 
 void getDollarsAndCents(double money, int* dollarPart, int* centPart)

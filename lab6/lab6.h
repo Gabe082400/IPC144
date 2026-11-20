@@ -5,7 +5,7 @@ struct Currency
 {
     char name[50];
     char iso[4];
-    double exchangeRate;
+    double rate;
 };
 
 void makeChange(int cents, int* quarters, int* dimes, int* nickels);
@@ -16,3 +16,4 @@ double toCAD(const struct Currency* currency, double money);
 void getDollarsAndCents(double money, int* dollarPart, int* centPart);
 
 #endif
+
