@@ -1,0 +1,4 @@
+kioskId|iso|direction|amount
+101|USD|1|200
+101|EUR|0|300
+102|GBP|1|150

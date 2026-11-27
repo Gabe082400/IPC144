@@ -1,0 +1,4 @@
+kioskId|iso|fullName|rate
+101|USD|US Dollar|0.74
+101|EUR|Euro|0.68
+102|GBP|British Pound|0.59
