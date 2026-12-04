@@ -33,3 +33,4 @@ kiosk_id|iso|full_name|exchange_rate
 77777|JPY|Japanese Yen|110.50
 22222|SGD|Singapore Dollar|0.98
 12345|THB|Thai Baht|25.50
+54321|MXN|Mexican Peso|12.93
