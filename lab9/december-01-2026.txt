@@ -1,0 +1,5 @@
+kiosk_id;currency_iso;direction;amount
+1002;INR;Y;1000.00
+1002;INR;Y;1000.00
+1001;USD;Y;1000.00
+1002;INR;Y;1999.00
