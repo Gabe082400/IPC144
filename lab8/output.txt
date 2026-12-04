@@ -1,0 +1,12 @@
+Script started on 2026-11-27 11:09:13-05:00 [TERM="xterm-256color" TTY="/dev/pts/8" COLUMNS="117" LINES="62"]
+=================================================================
+isSameString() has passed testing
+
+=================================================================
+Call to findKioskIndex(54321, kiosks, 3) returned -1, should be 1
+Call to findKioskIndex(67890, kiosks, 3) returned -1, should be 2
+findKioskIndex() did not pass testing
+
+=================================================================
+
+Script done on 2026-11-27 11:09:13-05:00 [COMMAND_EXIT_CODE="139"]
