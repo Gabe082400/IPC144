@@ -1,35 +1,29 @@
 #include "lab9.h"
-#include <stdio.h>
 
 int main(void)
 {
     Kiosk kiosks[MAX_KIOSKS];
-    int kioskCount;
-    int choice;
+    int kioskCount = 0;
+    int ok = 1;
 
-    kioskCount = loadKiosks("kiosks.csv", kiosks);
-    if (kioskCount <= 0)
-    {
-        return 1;
-    }
+    if (!loadKiosks(kiosks, &kioskCount))
+        ok = 0;
+    if (ok && !loadCurrencies(kiosks, kioskCount))
+        ok = 0;
+    if (ok && !createTransFile())
+        ok = 0;
 
-    if (!loadCurrencies("currencies.txt", kiosks))
-    {
-        return 1;
-    }
-
-    if (!createTransFile())
+    if (!ok)
     {
         return 1;
     }
 
     printTitle();
-
+    int choice;
     while (1)
     {
-        showMainMenu();
+        showMenu();
         scanf("%d", &choice);
-
         switch (choice)
         {
             case 1:
@@ -43,10 +37,8 @@ int main(void)
                 break;
             case 4:
                 endOfDayReport(kiosks, kioskCount);
-                if (transFile != NULL)
-                {
+                if (transFile)
                     fclose(transFile);
-                }
                 printf("Goodbye!\n");
                 return 0;
             default:

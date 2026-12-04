@@ -1,5 +1,4 @@
 #include "lab9.h"
-#include <stdio.h>
 #include <string.h>
 #include <ctype.h>
 
@@ -11,7 +10,7 @@ void printTitle(void)
     printf("=================================\n\n");
 }
 
-void showMainMenu(void)
+void showMenu(void)
 {
     printf("1. Display Kiosk Information\n");
     printf("2. Use Kiosk\n");
@@ -20,49 +19,56 @@ void showMainMenu(void)
     printf("Please enter your choice: ");
 }
 
-int loadKiosks(const char* filename, Kiosk kiosks[])
+int loadKiosks(Kiosk kiosks[], int* count)
 {
-    FILE* fp = fopen(filename, "r");
-    if (fp == NULL)
+    FILE* fp = fopen("kiosks.csv", "r");
+    if (!fp)
     {
-        printf("could not open %s\n", filename);
+        printf("could not open kiosks.csv\n");
         return 0;
     }
+    char header[100];
+    fgets(header, sizeof(header), fp); // 跳过表头
 
-    int count = 0;
-    while (count < MAX_KIOSKS && fscanf(fp, "%d", &kiosks[count].id) == 1)
+    *count = 0;
+    while (*count < MAX_KIOSKS && fscanf(fp, "%d,%lf",
+        &kiosks[*count].id,
+        &kiosks[*count].commissionRate) == 2)
     {
-        kiosks[count].currencyCount = 0;
-        kiosks[count].totalIn = 0.0;
-        kiosks[count].totalOut = 0.0;
-        count++;
+        kiosks[*count].currencyCount = 0;
+        kiosks[*count].totalIn = 0.0;
+        kiosks[*count].totalOut = 0.0;
+        (*count)++;
     }
     fclose(fp);
-    return count;
+    return 1;
 }
 
-int loadCurrencies(const char* filename, Kiosk kiosks[])
+int loadCurrencies(Kiosk kiosks[], int kioskCount)
 {
-    FILE* fp = fopen(filename, "r");
-    if (fp == NULL)
+    FILE* fp = fopen("currencies.txt", "r");
+    if (!fp)
     {
-        printf("could not open %s\n", filename);
+        printf("could not open currencies.txt\n");
         return 0;
     }
+    char header[200];
+    fgets(header, sizeof(header), fp); // 跳过表头
 
     int kid;
-    char iso[ISO_LEN + 1];
+    char iso[4];
     char name[50];
     double rate;
-
-    while (fscanf(fp, "%d,%3s,%49[^,],%lf", &kid, iso, name, &rate) == 4)
+    while (fscanf(fp, "%d|%3[^|]|%49[^|]|%lf", &kid, iso, name, &rate) == 4)
     {
-        for (int k = 0; k < MAX_KIOSKS; k++)
+        // 找到对应 kiosk
+        int k;
+        for (k = 0; k < kioskCount; k++)
         {
             if (kiosks[k].id == kid && kiosks[k].currencyCount < MAX_CURRENCY)
             {
                 strcpy(kiosks[k].currencies[kiosks[k].currencyCount].iso, iso);
-                strcpy(kiosks[k].currencies[kiosks[k].currencyCount].name, name);
+                strcpy(kiosks[k].currencies[kiosks[k].currencyCount].fullName, name);
                 kiosks[k].currencies[kiosks[k].currencyCount].rate = rate;
                 kiosks[k].currencyCount++;
                 break;
@@ -88,9 +94,8 @@ int createTransFile(void)
     scanf("%d", &year);
 
     sprintf(fname, "%s-%02d-%d.txt", month, day, year);
-
     transFile = fopen(fname, "w");
-    if (transFile == NULL)
+    if (!transFile)
     {
         printf("could not open %s\n", fname);
         return 0;
@@ -99,24 +104,26 @@ int createTransFile(void)
     return 1;
 }
 
-void displayKioskInfo(Kiosk kiosks[], int kioskCount)
+void displayKioskInfo(Kiosk kiosks[], int count)
 {
-    for (int i = 0; i < kioskCount; i++)
+    int i, c;
+    for (i = 0; i < count; i++)
     {
         printf("Kiosk #%d\n", kiosks[i].id);
         printf("Supported currencies: ");
-        for (int c = 0; c < kiosks[i].currencyCount; c++)
+        for (c = 0; c < kiosks[i].currencyCount; c++)
         {
             printf("%s ", kiosks[i].currencies[c].iso);
         }
         printf("\nTotal In: %.2lf, Total Out: %.2lf\n\n",
-               kiosks[i].totalIn, kiosks[i].totalOut);
+            kiosks[i].totalIn, kiosks[i].totalOut);
     }
 }
 
-int selectKiosk(Kiosk kiosks[], int kioskCount)
+int selectKiosk(Kiosk kiosks[], int count)
 {
-    for (int i = 0; i < kioskCount; i++)
+    int i;
+    for (i = 0; i < count; i++)
     {
         printf("%d. #%d - ", i + 1, kiosks[i].id);
         for (int c = 0; c < kiosks[i].currencyCount; c++)
@@ -125,24 +132,24 @@ int selectKiosk(Kiosk kiosks[], int kioskCount)
         }
         printf("\n");
     }
-    int choice;
-    printf("Choose Kiosk (1 - %d): ", kioskCount);
-    scanf("%d", &choice);
-    return choice - 1;
+    int sel;
+    printf("Choose Kiosk (1 - %d): ", count);
+    scanf("%d", &sel);
+    return sel - 1;
 }
 
-int useKiosk(Kiosk kiosks[], int kioskCount)
+void useKiosk(Kiosk kiosks[], int count)
 {
-    int idx = selectKiosk(kiosks, kioskCount);
-    if (idx < 0 || idx >= kioskCount)
+    int idx = selectKiosk(kiosks, count);
+    if (idx < 0 || idx >= count)
     {
         printf("Invalid kiosk selection.\n");
-        return 0;
+        return;
     }
     Kiosk* kp = &kiosks[idx];
 
-    char iso[ISO_LEN + 1];
-    int found;
+    char iso[4];
+    int found, cIndex = -1;
     do
     {
         found = 0;
@@ -153,6 +160,7 @@ int useKiosk(Kiosk kiosks[], int kioskCount)
             if (strcmp(kp->currencies[c].iso, iso) == 0)
             {
                 found = 1;
+                cIndex = c;
                 break;
             }
         }
@@ -180,31 +188,28 @@ int useKiosk(Kiosk kiosks[], int kioskCount)
     }
     else
     {
-        kp->totalIn += amount;
+        kp->totalIn += amount * kp->currencies[cIndex].rate;
     }
-
     fprintf(transFile, "%d;%s;%c;%.2lf\n", kp->id, iso, yn, amount);
     fflush(transFile);
-    return 1;
 }
 
-int addCurrency(Kiosk kiosks[], int kioskCount)
+void addCurrency(Kiosk kiosks[], int count)
 {
-    int idx = selectKiosk(kiosks, kioskCount);
-    if (idx < 0 || idx >= kioskCount)
+    int idx = selectKiosk(kiosks, count);
+    if (idx < 0 || idx >= count)
     {
         printf("Invalid kiosk selection.\n");
-        return 0;
+        return;
     }
     Kiosk* kp = &kiosks[idx];
-
     if (kp->currencyCount >= MAX_CURRENCY)
     {
-        printf("This kiosk cannot hold more currencies.\n");
-        return 0;
+        printf("This kiosk cannot add more currencies.\n");
+        return;
     }
 
-    char iso[ISO_LEN + 1];
+    char iso[4];
     int exists;
     do
     {
@@ -222,34 +227,34 @@ int addCurrency(Kiosk kiosks[], int kioskCount)
         }
     } while (exists);
 
-    char name[50];
+    char fullName[50];
     double rate;
     printf("Enter the currency's full name: ");
-    scanf(" %49[^\n]", name);
+    scanf(" %49[^\n]", fullName);
     printf("Enter the exchange rate: ");
     scanf("%lf", &rate);
 
     strcpy(kp->currencies[kp->currencyCount].iso, iso);
-    strcpy(kp->currencies[kp->currencyCount].name, name);
+    strcpy(kp->currencies[kp->currencyCount].fullName, fullName);
     kp->currencies[kp->currencyCount].rate = rate;
     kp->currencyCount++;
 
+    // append to currencies.txt
     FILE* fp = fopen("currencies.txt", "a");
-    if (fp != NULL)
+    if (fp)
     {
-        fprintf(fp, "%d,%s,%s,%.2lf\n", kp->id, iso, name, rate);
+        fprintf(fp, "%d|%s|%s|%.2lf\n", kp->id, iso, fullName, rate);
         fclose(fp);
     }
-    return 1;
 }
 
-void endOfDayReport(Kiosk kiosks[], int kioskCount)
+void endOfDayReport(Kiosk kiosks[], int count)
 {
     printf("\n===== End of Day Report =====\n");
-    for (int i = 0; i < kioskCount; i++)
+    for (int i = 0; i < count; i++)
     {
         printf("Kiosk #%d | In: %.2lf | Out: %.2lf\n",
-               kiosks[i].id, kiosks[i].totalIn, kiosks[i].totalOut);
+            kiosks[i].id, kiosks[i].totalIn, kiosks[i].totalOut);
     }
-    printf("============================\n");
+    printf("=============================\n");
 }

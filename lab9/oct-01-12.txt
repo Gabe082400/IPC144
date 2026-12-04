@@ -1,0 +1,2 @@
+kiosk_id;currency_iso;direction;amount
+12345;USD;Y;1000.00
