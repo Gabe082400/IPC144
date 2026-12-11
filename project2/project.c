@@ -1,340 +1,153 @@
-/*****************************************************************
-
-    File: project.c
-
-    Author      : [Your Name]
-    Seneca email: [Your Seneca email address]
-
-    Compile (matrix): gcc -Wall project.c projectmain.c -o proj2
-    Execute (matrix): ./proj2
-
-***************************************************************/
-
-// Optional: comment the next line if you are NOT using Visual Studio
-// This has no side-effect on other compilers and can be left as-is:
-#define _CRT_SECURE_NO_WARNINGS
-
-#include <stdio.h>
-#include <string.h>
-#include <ctype.h>
-
 #include "project.h"
+#include <string.h>
 
-/**
- * readDataFile
- * reads csv file, skips header line, fill array, return record count
- */
-int readDataFile(const char fileName[], BabyName arr[])
+int loadMaleNames(struct BabyName list[], int maxSize)
 {
-    FILE* file;
-    char line[200];
-    int count;
-    int result;
-
-    count = 0;
-    file = fopen(fileName, "r");
-
-    if (file == NULL)
+    FILE *fp = fopen("malebabynames.csv", "r");
+    if (fp == NULL)
     {
-        result = 0;
+        printf("Cannot open malebabynames.csv\n");
+        return 0;
     }
-    else
+
+    int index = 0;
+    int year, freq;
+    char name[50];
+
+    fscanf(fp, "%*[^\n]\n");
+
+    while (index < maxSize && fscanf(fp, "%d,%49[^,],%d", &year, name, &freq) == 3)
     {
-        // skip header
-        fgets(line, 200, file);
-
-        while (count < MAX_RECORDS && fgets(line, 200, file) != NULL)
-        {
-            int y, freq;
-            char n[NAME_MAX + 1];
-            sscanf(line, "%d,%[^,],%d", &y, n, &freq);
-
-            arr[count].year = y;
-            strcpy(arr[count].name, n);
-            arr[count].frequency = freq;
-            count++;
-        }
-        fclose(file);
-        result = count;
+        list[index].year = year;
+        strcpy(list[index].name, name);
+        list[index].count = freq;
+        index++;
     }
-    return result;
+    fclose(fp);
+    return index;
 }
 
-/**
- * nameIsSame
- * case-insensitive compare two names, return 1 if match, else 0
- */
-int nameIsSame(const char a[], const char b[])
+int loadFemaleNames(struct BabyName list[], int maxSize)
 {
-    int match;
-    int i;
-    int lenA;
-    int lenB;
-
-    match = 1;
-    lenA = strlen(a);
-    lenB = strlen(b);
-
-    if (lenA != lenB)
+    FILE *fp = fopen("femalebabynames.csv", "r");
+    if (fp == NULL)
     {
-        match = 0;
+        printf("Cannot open femalebabynames.csv\n");
+        return 0;
     }
-    else
+
+    int index = 0;
+    int year, freq;
+    char name[50];
+
+    fscanf(fp, "%*[^\n]\n");
+
+    while (index < maxSize && fscanf(fp, "%d,%49[^,],%d", &year, name, &freq) == 3)
     {
-        i = 0;
-        while (i < lenA && match == 1)
-        {
-            if (tolower(a[i]) != tolower(b[i]))
-            {
-                match = 0;
-            }
-            i++;
-        }
+        list[index].year = year;
+        strcpy(list[index].name, name);
+        list[index].count = freq;
+        index++;
     }
-    return match;
+    fclose(fp);
+    return index;
 }
 
-/**
- * getMenuSelection
- * get valid menu choice 1~4
- */
-int getMenuSelection(void)
-{
-    int choice;
-    int valid;
-
-    valid = 0;
-    while (valid == 0)
-    {
-        printf("\nBaby Name Data Viewer\n");
-        printf("1. number of babies\n");
-        printf("2. top baby name\n");
-        printf("3. histogram\n");
-        printf("4. exit\n");
-        printf("Enter your choice: ");
-        scanf("%d", &choice);
-
-        if (choice >= 1 && choice <= 4)
-        {
-            valid = 1;
-        }
-        else
-        {
-            printf("Invalid choice, please try again.\n");
-        }
-    }
-    return choice;
-}
-
-/**
- * getValidYear
- * get year between 2015 and 2019 inclusive
- */
 int getValidYear(void)
 {
     int year;
-    int ok;
-
-    ok = 0;
-    while (ok == 0)
+    int rc;
+    while (1)
     {
         printf("Enter the Year: ");
-        scanf("%d", &year);
+        fflush(stdout);
 
-        if (year >= 2015 && year <= 2019)
+        rc = scanf("%d", &year);
+
+        if (rc != 1)
         {
-            ok = 1;
+            int ch;
+            while ((ch = getchar()) != EOF && ch != '\n'){}
+            printf("Number entered was invalid.  Number must be between 2015 to 2019 inclusive\n");
+            printf("Please re-enter: ");
+            fflush(stdout);
+            continue;
+        }
+
+        if (year >= START_YEAR && year <= END_YEAR)
+        {
+            return year;
         }
         else
         {
             printf("Number entered was invalid.  Number must be between 2015 to 2019 inclusive\n");
             printf("Please re-enter: ");
+            fflush(stdout);
         }
     }
-    return year;
 }
 
-/**
- * optionCountName
- * Option 1: input a name, sum male and female frequency
- */
-void optionCountName(const BabyName male[], int maleCount, const BabyName female[], int femaleCount)
+void showMenu(void)
 {
-    char target[NAME_MAX + 1];
-    int i;
-    int totalMale;
-    int totalFemale;
-
-    totalMale = 0;
-    totalFemale = 0;
-
-    printf("Enter name to search: ");
-    scanf("%s", target);
-
-    i = 0;
-    while (i < maleCount)
-    {
-        if (nameIsSame(male[i].name, target))
-        {
-            totalMale = totalMale + male[i].frequency;
-        }
-        i++;
-    }
-
-    i = 0;
-    while (i < femaleCount)
-    {
-        if (nameIsSame(female[i].name, target))
-        {
-            totalFemale = totalFemale + female[i].frequency;
-        }
-        i++;
-    }
-
-    printf("Name: %s\n", target);
-    printf("Total male: %d\n", totalMale);
-    printf("Total female: %d\n", totalFemale);
-    printf("Grand total: %d\n", totalMale + totalFemale);
+    printf("\nBaby Name Data Viewer\n");
+    printf("1. number of babies\n");
+    printf("2. top baby name\n");
+    printf("3. histogram\n");
+    printf("4. exit\n");
+    printf("Enter your choice: ");
+    fflush(stdout);
 }
 
-/**
- * optionTopName
- * Option 2: find highest frequency male and female name for a given year
- */
-void optionTopName(const BabyName male[], int maleCount, const BabyName female[], int femaleCount)
+int findTopName(struct BabyName list[], int total, int year, char *outName, int *outCount)
 {
-    int year;
-    int i;
-
-    int maxMaleFreq;
-    char topMaleName[NAME_MAX + 1];
-
-    int maxFemaleFreq;
-    char topFemaleName[NAME_MAX + 1];
-
-    year = getValidYear();
-
-    maxMaleFreq = -1;
-    i = 0;
-    while (i < maleCount)
+    int maxNum = 0;
+    int found = 0;
+    for (int i = 0; i < total; i++)
     {
-        if (male[i].year == year)
+        if (list[i].year == year)
         {
-            if (male[i].frequency > maxMaleFreq)
+            if (list[i].count > maxNum)
             {
-                maxMaleFreq = male[i].frequency;
-                strcpy(topMaleName, male[i].name);
+                maxNum = list[i].count;
+                strcpy(outName, list[i].name);
+                *outCount = list[i].count;
+                found = 1;
             }
         }
-        i++;
     }
+    return found;
+}
 
-    maxFemaleFreq = -1;
-    i = 0;
-    while (i < femaleCount)
+// 拿到一个名字，五年（2015~2019）各自的数量
+void getNameCountByYear(struct BabyName list[], int total, const char *targetName, int out[5])
+{
+    for(int i = 0; i < 5; i++) out[i] = 0;
+    for(int i = 0; i < total; i++)
     {
-        if (female[i].year == year)
+        if(strcmp(list[i].name, targetName) == 0)
         {
-            if (female[i].frequency > maxFemaleFreq)
+            int idx = list[i].year - START_YEAR;
+            if(idx >= 0 && idx < 5)
             {
-                maxFemaleFreq = female[i].frequency;
-                strcpy(topFemaleName, female[i].name);
+                out[idx] += list[i].count;
             }
         }
-        i++;
     }
-
-    printf("Top male name in %d: %s, frequency: %d\n", year, topMaleName, maxMaleFreq);
-    printf("Top female name in %d: %s, frequency: %d\n", year, topFemaleName, maxFemaleFreq);
 }
 
-/**
- * optionHistogram
- * Option3: simple histogram for one year's top names
- */
-void optionHistogram(const BabyName male[], int maleCount, const BabyName female[], int femaleCount)
+// 退出时写 combined.txt
+void writeCombinedFile(struct BabyName male[], int mTotal, struct BabyName female[], int fTotal)
 {
-    int year;
-    int i;
-    int maxMaleFreq;
-    char topMaleName[NAME_MAX + 1];
-    int maxFemaleFreq;
-    char topFemaleName[NAME_MAX + 1];
-    int barLen;
-
-    year = getValidYear();
-
-    maxMaleFreq = -1;
-    i = 0;
-    while (i < maleCount)
+    FILE *out = fopen("combined.txt", "w");
+    if(out == NULL) return;
+    // 
+    for(int i = 0; i < mTotal; i++)
     {
-        if (male[i].year == year && male[i].frequency > maxMaleFreq)
-        {
-            maxMaleFreq = male[i].frequency;
-            strcpy(topMaleName, male[i].name);
-        }
-        i++;
+        fprintf(out,"%d,%s,%d,M\n", male[i].year, male[i].name, male[i].count);
     }
-
-    maxFemaleFreq = -1;
-    i = 0;
-    while (i < femaleCount)
+    for(int i = 0; i < fTotal; i++)
     {
-        if (female[i].year == year && female[i].frequency > maxFemaleFreq)
-        {
-            maxFemaleFreq = female[i].frequency;
-            strcpy(topFemaleName, female[i].name);
-        }
-        i++;
+        fprintf(out,"%d,%s,%d,F\n", female[i].year, female[i].name, female[i].count);
     }
-
-    printf("\nHistogram for %d\n", year);
-    printf("%s: ", topMaleName);
-    barLen = maxMaleFreq / 100;
-    while (barLen > 0)
-    {
-        printf("*");
-        barLen--;
-    }
-    printf("\n");
-
-    printf("%s: ", topFemaleName);
-    barLen = maxFemaleFreq / 100;
-    while (barLen > 0)
-    {
-        printf("*");
-        barLen--;
-    }
-    printf("\n");
-}
-
-/**
- * optionWriteCombined
- * Option4: write combined data into combined.txt
- */
-void optionWriteCombined(const BabyName male[], int maleCount, const BabyName female[], int femaleCount)
-{
-    FILE* out;
-    int i;
-
-    out = fopen("combined.txt", "w");
-    if (out != NULL)
-    {
-        fprintf(out, "Year,Name,Gender,Frequency\n");
-
-        i = 0;
-        while (i < maleCount)
-        {
-            fprintf(out, "%d,%s,M,%d\n", male[i].year, male[i].name, male[i].frequency);
-            i++;
-        }
-
-        i = 0;
-        while (i < femaleCount)
-        {
-            fprintf(out, "%d,%s,F,%d\n", female[i].year, female[i].name, female[i].frequency);
-            i++;
-        }
-        fclose(out);
-    }
+    fclose(out);
 }

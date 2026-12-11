@@ -1,42 +1,25 @@
-/***********************************************************************
-File: project.h
+#ifndef PROJECT_H
+#define PROJECT_H
 
-Author      : [Your Name]
-Seneca email: [Your Seneca email address]
+#include <stdio.h>
 
-Compile (matrix): gcc -Wall project.c projectmain.c -o proj2
-Execute (matrix): ./proj2
-***********************************************************************/
-#ifndef SCPA_PROJECT2_H
-#define SCPA_PROJECT2_H
+#define MAX_RECORDS 2000
+#define START_YEAR 2015
+#define END_YEAR 2019
 
-// ---------------------------------------
-// Macros
-// ---------------------------------------
-#define MAX_RECORDS 1000
-#define NAME_MAX 12
-
-// ---------------------------------------
-// Structure(s)
-// ---------------------------------------
-typedef struct BabyName
+struct BabyName
 {
     int year;
-    char name[NAME_MAX + 1];
-    int frequency;
-} BabyName;
+    char name[50];
+    int count;
+};
 
-// ---------------------------------------
-// Prototypes
-// ---------------------------------------
-int readDataFile(const char fileName[], BabyName arr[]);
-int nameIsSame(const char a[], const char b[]);
-int getMenuSelection(void);
+int loadMaleNames(struct BabyName list[], int maxSize);
+int loadFemaleNames(struct BabyName list[], int maxSize);
 int getValidYear(void);
-void optionCountName(const BabyName male[], int maleCount, const BabyName female[], int femaleCount);
-void optionTopName(const BabyName male[], int maleCount, const BabyName female[], int femaleCount);
-void optionHistogram(const BabyName male[], int maleCount, const BabyName female[], int femaleCount);
-void optionWriteCombined(const BabyName male[], int maleCount, const BabyName female[], int femaleCount);
+void showMenu(void);
+int findTopName(struct BabyName list[], int total, int year, char *outName, int *outCount);
+void getNameCountByYear(struct BabyName list[], int total, const char *targetName, int out[5]);
+void writeCombinedFile(struct BabyName male[], int mTotal, struct BabyName female[], int fTotal);
 
-#endif // !SCPA_PROJECT2_H
-
+#endif
