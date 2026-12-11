@@ -76,10 +76,10 @@ int main(void)
 
             printf("     Number of Babies named %s\n", searchName);
             printf("                ***   ***   ***   ***   ***\n");
-            printf("    ***   ***   ***   ***   ***\n");
-            printf("    ***   ***   ***   ***   ***\n");
-            printf("    ***   ***   ***   ***   ***\n");
-            printf("    ***   ***   ***   ***   ***\n");
+            printf("    ***   ***   ***   ***   ***   ***\n");
+            printf("    ***   ***   ***   ***   ***   ***\n");
+            printf("    ***   ***   ***   ***   ***   ***\n");
+            printf("    ***   ***   ***   ***   ***   ***\n");
             printf(" --------------------------------\n");
             printf("    2015  2016  2017  2018  2019\n");
             fflush(stdout);

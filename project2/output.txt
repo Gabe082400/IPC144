@@ -1,0 +1,97 @@
+Script started on 2026-12-11 10:14:43-05:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="120" LINES="30"]
+---------------------------------------------------
+TEST-1
+---------------------------------------------------
+
+Baby Name Data Viewer
+1. number of babies
+2. top baby name
+3. histogram
+4. exit
+Enter your choice: -1
+
+Baby Name Data Viewer
+1. number of babies
+2. top baby name
+3. histogram
+4. exit
+Enter your choice: 0
+
+Baby Name Data Viewer
+1. number of babies
+2. top baby name
+3. histogram
+4. exit
+Enter your choice: 5
+
+Baby Name Data Viewer
+1. number of babies
+2. top baby name
+3. histogram
+4. exit
+Enter your choice: 1
+Enter the Name: RILEY
+Total number of male babies named RILEY: 466
+Total number of female babies named RILEY: 906
+Total number of babies named RILEY: 1372
+
+Baby Name Data Viewer
+1. number of babies
+2. top baby name
+3. histogram
+4. exit
+Enter your choice: 2
+Enter the Year: 1910
+Number entered was invalid.  Number must be between 2015 to 2019 inclusive
+Please re-enter: Enter the Year: 2016
+Top male baby name in 2016 BENJAMIN
+Top female baby name in 2016 OLIVIA
+
+Baby Name Data Viewer
+1. number of babies
+2. top baby name
+3. histogram
+4. exit
+Enter your choice: 1
+Enter the Name: Elena
+Total number of male babies named Elena: 0
+Total number of female babies named Elena: 0
+Total number of babies named Elena: 0
+
+Baby Name Data Viewer
+1. number of babies
+2. top baby name
+3. histogram
+4. exit
+Enter your choice: 3
+Enter the Name: Elena
+     Number of Babies named Elena
+                ***   ***   ***   ***   ***
+    ***   ***   ***   ***   ***
+    ***   ***   ***   ***   ***
+    ***   ***   ***   ***   ***
+    ***   ***   ***   ***   ***
+ --------------------------------
+    2015  2016  2017  2018  2019
+
+Baby Name Data Viewer
+1. number of babies
+2. top baby name
+3. histogram
+4. exit
+Enter your choice: 4
+Finished, writing data to combined.txt
+---------------------------------------------------
+TEST-2
+---------------------------------------------------
+Records in combined.txt: 0
+Matching records: 0 out of 1978
+Status: Your file is MISSING records!
+---------------------------------------------------
+Time to execute test-1: 6.552541815 seconds
+Time to execute test-2: 0.052696835 seconds
+-----------------------------------------
+Total Time            : 6.605238650 seconds
+
+
+Script done on 2026-12-11 10:14:50-05:00 [COMMAND_EXIT_CODE="0"]

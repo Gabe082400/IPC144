@@ -118,7 +118,6 @@ int findTopName(struct BabyName list[], int total, int year, char *outName, int 
     return found;
 }
 
-// 拿到一个名字，五年（2015~2019）各自的数量
 void getNameCountByYear(struct BabyName list[], int total, const char *targetName, int out[5])
 {
     for(int i = 0; i < 5; i++) out[i] = 0;
@@ -135,19 +134,21 @@ void getNameCountByYear(struct BabyName list[], int total, const char *targetNam
     }
 }
 
-// 退出时写 combined.txt
+// 修复完成：变量使用 fTotal
 void writeCombinedFile(struct BabyName male[], int mTotal, struct BabyName female[], int fTotal)
 {
     FILE *out = fopen("combined.txt", "w");
-    if(out == NULL) return;
-    // 
-    for(int i = 0; i < mTotal; i++)
+    if (out == NULL)
     {
-        fprintf(out,"%d,%s,%d,M\n", male[i].year, male[i].name, male[i].count);
+        return;
     }
-    for(int i = 0; i < fTotal; i++)
+    for (int i = 0; i < mTotal; i++)
     {
-        fprintf(out,"%d,%s,%d,F\n", female[i].year, female[i].name, female[i].count);
+        fprintf(out, "%d,%s,%d,M\n", male[i].year, male[i].name, male[i].count);
+    }
+    for (int i = 0; i < fTotal; i++)
+    {
+        fprintf(out, "%d,%s,%d,F\n", female[i].year, female[i].name, female[i].count);
     }
     fclose(out);
 }
